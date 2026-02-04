@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Syifa</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #fff6f9;
+    color: #444;
+    overflow-x: hidden;
+}
+
+/* ===== FLOWER FALL ===== */
+.flower-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flower-container span {
+    position: absolute;
+    top: -10%;
+    font-size: 20px;
+    opacity: 0.8;
+    animation: fall 6s linear infinite;
+}
+
+.flower-container span:nth-child(1){left:5%;animation-delay:0s;}
+.flower-container span:nth-child(2){left:12%;animation-delay:1s;}
+.flower-container span:nth-child(3){left:20%;animation-delay:2s;}
+.flower-container span:nth-child(4){left:28%;animation-delay:.5s;}
+.flower-container span:nth-child(5){left:36%;animation-delay:1.5s;}
+.flower-container span:nth-child(6){left:44%;animation-delay:2.5s;}
+.flower-container span:nth-child(7){left:52%;animation-delay:.8s;}
+.flower-container span:nth-child(8){left:60%;animation-delay:1.8s;}
+.flower-container span:nth-child(9){left:68%;animation-delay:2.8s;}
+.flower-container span:nth-child(10){left:76%;animation-delay:1.2s;}
+.flower-container span:nth-child(11){left:84%;animation-delay:2.2s;}
+.flower-container span:nth-child(12){left:92%;animation-delay:.3s;}
+
+@keyframes fall {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(120vh) rotate(540deg); }
+}
+
+/* ===== HEADER / BANNER ===== */
+header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 55px 20px 40px;
+    background: linear-gradient(135deg, #f8bbd0, #ce93d8);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.4), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.35), transparent 45%);
+}
+
+/* FOTO PROFIL */
+.foto-profil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+    border: 5px solid white;
+}
+
+/* DECOR BANNER */
+.banner-decor {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.banner-decor span {
+    font-size: 16px;
+    opacity: .8;
+    animation: float 3s ease-in-out infinite;
+}
+
+.banner-decor span:nth-child(2){
+    animation-delay:1.5s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+header h1 {
+    margin: 10px 0 5px;
+    color: #4a148c;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+    color: #5e357a;
+}
+
+/* ===== NAV ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 2;
+}
+
+nav a {
+    text-decoration: none;
+    color: #f48fb1;
+    font-weight: 500;
+}
+
+/* ===== MAIN ===== */
+main {
+    max-width: 860px;
+    margin: auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== SECTION (KOTAK IMUT) ===== */
+section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 30px;
+    border-radius: 26px;
+    border: 2px dashed #f3c1da;
+    box-shadow: 0 10px 25px rgba(255,182,193,.35);
+    position: relative;
+}
+
+section::before {
+    content: "💜";
+    position: absolute;
+    top: -10px;
+    right: 18px;
+    font-size: 14px;
+    opacity: .6;
+}
+
+/* JUDUL + UNDERLINE */
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #f48fb1;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f8bbd0, #ce93d8);
+}
+
+/* ===== TABLE ===== */
+table td {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+/* ===== PORTFOLIO ===== */
+.portfolio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.project {
+    background: #fff0f6;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.project h3 {
+    margin-top: 0;
+    color: #ec407a;
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: #f48fb1;
+    color: white;
+    border: none;
+    padding: 7px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ec407a;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    font-size: 13px;
+    color: #aaa;
+    padding: 25px 0;
+    position: relative;
+    z-index: 2;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table tr {
+    border-bottom: 1.5px solid #f3c1d9;
+}
+
+table tr:last-child {
+    border-bottom: none;
+}
+
+table td {
+    padding: 10px 4px;
+    font-size: 14px;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:600px){
+    .portfolio {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="flower-container">
+    <span>🌸</span><span>💜</span><span>🌷</span><span>🌸</span><span>💜</span>
+    <span>🌷</span><span>🌸</span><span>💜</span><span>🌷</span><span>🌸</span>
+    <span>💜</span><span>🌷</span>
+</div>
+
+<header>
+    <img class="foto-profil" src="https://kuromi.co.uk/wp-content/uploads/2024/05/cute-kuromi-gif.jpg">
+    <div class="banner-decor">
+        <span>✨</span><span>💜</span><span>✨</span>
+    </div>
+    <h1>⋆｡‧˚ʚSyifa Aureliaɞ˚‧｡⋆</h1>
+    <p>SMA BUDILUHUR</p>
+</header>
+
+<nav>
+    <a href="#biodata">Biodata</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#portofolio">Portofolio</a>
+    <a href="#kontak">Kontak</a>
+</nav>
+
+<main>
+<section id="biodata">
+<h2>🌸 Biodata</h2>
+<table>
+<tr><td>❤︎Nama</td><td>: Syifa Aurelia</td></tr>
+<tr><td>❤︎TTL</td><td>: Tangerang, 24 Januari 2008</td></tr>
+<tr><td>❤︎Jenis Kelamin</td><td>: Perempuan</td></tr>
+<tr><td>❤︎Pendidikan</td><td>: Siswa</td></tr>
+<tr><td>❤︎Keahlian</td><td>: HTML, CSS, Dance</td></tr>
+</table>
+</section>
+
+<section id="tentang">
+<h2>💌 About Me</h2>
+<p>Nama aku Syifa Aurelia bisa dipanggil Arel. Hobi aku dance dan bermain musik, kalau aku melakukan hobi yang aku suka, moodnya bisa naik lagi! selain itu aku juga anaknya suka belajar hal baru kalau diajarin, seperti sekarang ini aku lagi suka coding karena ada yang mau mengajariku. Aku juga suka mencoba makanan-makanan yang belum pernah aku coba sebelumnya.</p>
+</section>
+
+<section id="portofolio">
+<h2>🧁 Portofolio</h2>
+<div class="portfolio">
+<div class="project"><h3>𝄞⨾𓍢ִ໋Website Portofolio⭑.ᐟ</h3><p>HTML & CSS</p></div>
+<div class="project"><h3>𝄞⨾𓍢ִ໋Dance⭑.ᐟ</h3><p>Aku selalu tampil diacara sekolah dan mengikuti lomba dance.</p></div>
+<div class="project"><h3>𝄞⨾𓍢ִ໋Sosialisasi⭑.ᐟ</h3><p>Aku suka bergaul, mencari teman baru, mengajak berbicara, merangkul teman yang sedang kesulitan.  </p></div>
+</div>
+</section>
+
+<section id="kontak">
+<h2>📩 Kontak</h2>
+<p>Email: blsma.23241150@budiluhur.sch.id</p>
+<p>Instagram: @aiaiayel</p>
+<p>GitHub: github.com/username</p>
+</section>
+</main>
+
+<footer>© 2026 Portofolio Syifa Aurelia</footer>
+
+</body>
+</html>
